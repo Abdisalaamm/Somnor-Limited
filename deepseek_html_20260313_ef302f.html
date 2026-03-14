@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somnor Limited | Engineering the Future</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #e9b13b;
+            --secondary: #c5861e;
+            --dark: #050a12;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(233, 177, 59, 0.2);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            padding: 15px 40px;
+            background: rgba(5, 10, 18, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: 0.4s;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(5, 10, 18, 0.8), rgba(5, 10, 18, 0.8)), 
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span { color: var(--primary); }
+
+        .btn-pro {
+            padding: 15px 35px;
+            background: var(--primary);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 30px;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(233, 177, 59, 0.3);
+        }
+        .btn-pro:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(233, 177, 59, 0.5);
+            background: #fff;
+        }
+
+        /* Services Grid */
+        .section-padding { padding: 100px 5%; }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 30px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            background: rgba(233, 177, 59, 0.05);
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .card h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.5rem; }
+
+        /* Team Section */
+        .team-circle {
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 3px solid var(--primary);
+            object-fit: cover;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 60px 5% 30px;
+            background: #03070d;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding-top: 30px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">SOMNOR</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <a href="#contact" class="nav-links" style="color: var(--primary);">Get a Quote</a>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content" data-aos="zoom-out" data-aos-duration="1200">
+            <p style="letter-spacing: 5px; color: var(--primary); margin-bottom: 10px;">PREMIUM ENGINEERING</p>
+            <h1>Building <span>Kenya's</span><br>Iconic Landmarks</h1>
+            <p style="max-width: 600px; margin: 0 auto; color: #aaa;">100% Kenyan owned and operated. Delivering world-class infrastructure with African excellence.</p>
+            <a href="#projects" class="btn-pro">View Our Works</a>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding">
+        <div style="text-align: center;" data-aos="fade-up">
+            <h2 style="font-size: 2.5rem;">Our Expert <span style="color: var(--primary);">Services</span></h2>
+            <p style="color: #888;">Precision, Quality, and Sustainability</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <h3>01. Civil Works</h3>
+                <p>Roads, bridges, and complex infrastructure designed for longevity and safety across East Africa.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <h3>02. Real Estate</h3>
+                <p>Developing luxury residential and commercial spaces that redefine the Kenyan skyline.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <h3>03. Consultations</h3>
+                <p>Professional project management and quantity surveying from ground-break to handover.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section-padding" style="background: #08101a;">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h2>Portfolio Highlights</h2>
+        </div>
+        <div class="grid-3">
+            <div class="card" style="padding: 0; height: 400px; background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') center/cover;" data-aos="flip-left">
+                <div style="padding: 30px; background: linear-gradient(transparent, black); height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
+                    <h3 style="color: #fff;">Nairobi Heights</h3>
+                    <p>Commercial Plaza | 2024</p>
+                </div>
+            </div>
+            <div class="card" style="padding: 0; height: 400px; background: url('https://images.unsplash.com/photo-1503387762-592dee58c160?q=80&w=2070&auto=format&fit=crop') center/cover;" data-aos="flip-left" data-aos-delay="200">
+                <div style="padding: 30px; background: linear-gradient(transparent, black); height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
+                    <h3 style="color: #fff;">Coastal Residency</h3>
+                    <p>Luxury Villas | 2023</p>
+                </div>
+            </div>
+            <div class="card" style="padding: 0; height: 400px; background: url('https://images.unsplash.com/photo-1590487988256-78f44230055d?q=80&w=2000&auto=format&fit=crop') center/cover;" data-aos="flip-left" data-aos-delay="400">
+                <div style="padding: 30px; background: linear-gradient(transparent, black); height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
+                    <h3 style="color: #fff;">Industrial Hub</h3>
+                    <p>Manufacturing Plant | 2022</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div style="max-width: 300px;">
+                <div class="logo">SOMNOR.LTD</div>
+                <p style="font-size: 0.9rem; color: #888; margin-top: 15px;">Building a better future for Kenya through engineering excellence and local expertise.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px; color: var(--primary);">Contact Info</h4>
+                <p>📍 Nairobi, Kenya</p>
+                <p>📞 +254 714 442 651</p>
+                <p>📧 hello@somnor.co.ke</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px; color: var(--primary);">Quick Links</h4>
+                <p>Privacy Policy</p>
+                <p>Careers</p>
+                <p>Site Map</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Somnor Limited. All Rights Reserved. Crafted for Excellence.
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.style.width = '100%';
+                nav.style.top = '0';
+                nav.style.borderRadius = '0';
+            } else {
+                nav.style.width = '90%';
+                nav.style.top = '25px';
+                nav.style.borderRadius = '100px';
+            }
+        });
+    </script>
+</body>
+</html>
